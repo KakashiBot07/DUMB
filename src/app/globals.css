@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stone-gray: #2B2B2B;
+  --color-stone-light: #808080;
+  --color-zombie-green: #556B2F;
+  --color-moss-green: #228B22;
+  --color-minecraft-orange: #FFA500;
+  --color-diamond-cyan: #00FFFF;
+  --color-blood-red: #FF0000;
+  
+  --font-minecraft: "Press Start 2P", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --background: #1a1a1a;
+  --foreground: #e0e0e0;
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-minecraft);
+    overflow: hidden;
+    user-select: none;
+  }
+}
+
+/* Minecraft Blocky Border Utility */
+.mc-border {
+  border: 4px solid #000;
+  box-shadow: 
+    inset -4px -4px 0 #555,
+    inset 4px 4px 0 #fff;
+}
+
+.mc-button {
+  image-rendering: pixelated;
+  background: #C0C0C0;
+  border: 3px solid;
+  border-color: #fff #555 #555 #fff;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.mc-button:active {
+  border-color: #555 #fff #fff #555;
+  padding: 10px 6px 6px 10px;
+}
+
+/* Cave Background */
+.cave-background {
+  background-color: #2b2b2b;
+  background-image: 
+    linear-gradient(45deg, #1f1f1f 25%, transparent 25%),
+    linear-gradient(-45deg, #1f1f1f 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1f1f1f 75%),
+    linear-gradient(-45deg, transparent 75%, #1f1f1f 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px 20px, 20px 0;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.cave-vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Animated Vines */
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.vine {
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 200px;
+  background: #228B22;
+  border-left: 4px solid #1a5e1a;
+  transform-origin: top center;
+  animation: sway 4s ease-in-out infinite;
+}
+
+/* Shake Animation */
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 2px); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-2px, -2px); }
+}
+
+.shake {
+  animation: shake 0.2s infinite;
+}
+
+/* Red Flash */
+@keyframes flash-red {
+  0% { opacity: 0; }
+  50% { opacity: 0.4; background: #FF0000; }
+  100% { opacity: 0; }
+}
+
+.damage-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  animation: flash-red 0.3s ease-out forwards;
+}
